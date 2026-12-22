@@ -1,14 +1,11 @@
 # Eeshwar Chalasani: portfolio
-Robotics, signal processing and computational biology projects.
 
-## Run the demos
-    pip install -r requirements.txt
-    python projects/surgical-arm-control/sim.py
-    python projects/emg-gesture-classifier/classify.py
+Source for my portfolio site: https://HariOm2413.github.io
 
-Featured projects: `projects/selflab` (simulated lab automation software), `projects/pbmc-annotation` (real single-cell data) and `projects/myoelectric-gestures` (real EMG data for prosthetic control). Each has its own README, and tests run automatically on GitHub Actions.
+Three projects, each with its own README and tests:
 
-The demos are simulations. EMG data is synthetic.
+- `projects/myoelectric-gestures`: gesture recognition from real forearm muscle signals, for prosthetic control
+- `projects/selflab`: a simulated robotic lab that chooses its own experiments
+- `projects/pbmc-annotation`: cell-type prediction from real single-cell gene data
 
-## Publish with GitHub Pages
-Settings > Pages > Deploy from a branch > main, / (root).
+Tests run automatically on GitHub Actions.

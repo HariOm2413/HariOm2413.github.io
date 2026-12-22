@@ -1,47 +1,174 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eeshwar Chalasani | Robotics and Biomedical Engineering</title>
-<meta name="claude:search" content="A biomedical engineering portfolio of robotics, signal processing and computational biology projects, shown as illustrated cards.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eeshwar Chalasani | Biomedical engineering, robotics and machine learning</title>
+<meta name="claude:search" content="Portfolio of a biomedical engineering student interested in biotech: prosthetic gesture recognition from muscle signals, single-cell immune cell analysis, and a simulated self-driving lab. Plain editorial layout with key results and expandable figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f7f8;--card:#fff;--fg:#14212b;--m:#526471;--a:#0b7f86}
-@media(prefers-color-scheme:dark){:root{--bg:#0d141a;--card:#162029;--fg:#e8eef2;--m:#9db0bd;--a:#4fd1c5}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
-main{max-width:960px;margin:auto;padding:24px 18px}h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.1;margin:.4em 0 .2em}h2{margin-top:2.2em}
-a{color:var(--a);font-weight:600}.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-article{background:var(--card);border-radius:14px;padding:18px}svg,img{width:100%;height:auto}img{border-radius:8px;background:#fff}.tag{color:var(--a);font-size:.8rem;margin:.6em 0 0}h3{margin:.2em 0}article p{color:var(--m)}.tag{color:var(--a)!important}
-.flag{margin-bottom:8px}.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.flag ul{color:var(--m);padding-left:1.2em}.links{font-size:.9rem;word-spacing:.15em}</style></head><body><main>
-<h1>Eeshwar (Esh) Chalasani</h1>
-<p>Biomedical Engineering, Purdue University Indianapolis, class of May 2028. I build at the intersection of robotics, software and medicine. Seeking a Summer 2027 internship in medical devices, robotics or applied AI.</p>
-<h2>Flagship project: lab automation software</h2>
-<article class="flag"><p class="tag">Software engineering · lab automation · machine learning</p>
-<h3>selflab: simulated self-driving lab</h3>
-<p>A closed-loop platform of about 600 lines of Python that picks assay conditions with Bayesian optimization, compiles them into validated robot protocols, schedules liquid handler, incubators and plate reader under resource constraints, runs them on simulated instruments with realistic pipetting and reader noise, and stores results in SQLite. It has a command-line tool, 16 automated tests and continuous integration on GitHub Actions.</p>
-<ul><li>Reached within 0.01 of the optimal yield in 10 of 10 seeds (median 24 experiments); random search in 0 of 10.</li>
-<li>Scheduling plates across two incubators cut a round from 155 min to 92 min (1.8x).</li>
-<li>All instruments and the assay are simulated. The design space is a small grid, so it is easier than a real lab.</li></ul>
-<div class="two"><img src="assets/selflab_schedule.png" alt="Gantt chart of robot schedule"><img src="assets/selflab_convergence.png" alt="Convergence of Bayesian optimization versus random search"></div>
-<p class="links"><a href="projects/selflab/README.md">README.md</a> · <a href="projects/selflab/selflab/campaign.py">campaign.py</a> · <a href="projects/selflab/selflab/scheduler.py">scheduler.py</a> · <a href="projects/selflab/selflab/protocol.py">protocol.py</a> · <a href="projects/selflab/selflab/optimizer.py">optimizer.py</a> · <a href="projects/selflab/selflab/devices.py">devices.py</a> · <a href="projects/selflab/selflab/cli.py">cli.py</a> · <a href="projects/selflab/tests/test_scheduler.py">test_scheduler.py</a></p></article>
-<h2>Real-data project</h2>
-<article class="flag"><p class="tag">Computational biology · single-cell RNA-seq · machine learning</p>
-<h3>Immune cell annotation from single-cell RNA-seq</h3>
-<p>End-to-end Scanpy analysis of real 10x Genomics blood cells (700 cells, 765 genes): normalization, PCA, neighbor graph, Leiden clustering and UMAP, then cross-validated classifiers that predict cell type, and marker-gene checks. Single-cell analysis is the most common requirement in the computational biology internship postings I reviewed.</p>
-<ul><li>Logistic regression reached 92.0% accuracy across 6 cell lineages (baseline 34.3%) and 84.9% across 10 detailed labels.</li>
-<li>Top marker genes match known biology: NKG7 and GNLY (NK), CD3D and CD3E (T), CD79A and MS4A1 (B).</li>
-<li>Most errors are Dendritic versus Monocyte, where the reference labels overlap in one cluster. Small dataset, mild gene-selection leakage, no external validation.</li></ul>
-<img src="assets/pbmc_umap.png" alt="UMAP of immune cells by reference lineage and by Leiden cluster"><div class="two"><img src="assets/pbmc_confusion.png" alt="Confusion matrix of lineage prediction"><img src="assets/pbmc_markers.png" alt="Dot plot of marker gene expression by lineage"></div>
-<p class="links"><a href="projects/pbmc-annotation/README.md">README.md</a> · <a href="projects/pbmc-annotation/pipeline.py">pipeline.py</a> · <a href="projects/pbmc-annotation/test_pipeline.py">test_pipeline.py</a></p></article>
-<h2>Prosthetics project: real muscle-signal data</h2>
-<article class="flag"><p class="tag">Biosignal processing · machine learning · prosthetic control</p>
-<h3>Gesture recognition for a new wearer</h3>
-<p>A controller has to work for someone it has never seen. Using real forearm EMG from a Myo armband (36 people, 6 gestures, 11,190 windows), I measured how much accuracy is lost for a new wearer and which fixes help most.</p>
-<ul><li>Trained on the same person: 95.0%. Trained on the other 35 people: 79.6%, and as low as 27.9% for one person.</li>
-<li>Label-free per-person standardization recovered 6.7 points (86.3%). About one second of the wearer's own labelled data per gesture reached 93.9% (worst person 81.4%), beating pooled data from other people (88.8%).</li>
-<li>Longer analysis windows were more accurate but add delay: 81.2% at 50 ms, 87.5% at 400 ms.</li>
-<li>Limits: offline, static gestures only; the two recordings per person appear to be about a minute apart, so day-to-day electrode shift is not tested; the data may not be from people with limb loss.</li></ul>
-<img src="assets/myo_signal.png" alt="Eight-channel EMG envelope for one subject with gesture labels"><div class="two"><img src="assets/myo_subjects.png" alt="Accuracy per subject for within-subject and new-wearer settings"><img src="assets/myo_confusion.png" alt="Confusion matrix for new-wearer gesture prediction"></div><img src="assets/myo_curves.png" alt="Accuracy versus calibration data and window length">
-<p class="links"><a href="projects/myoelectric-gestures/README.md">README.md</a> · <a href="projects/myoelectric-gestures/emg.py">emg.py</a> · <a href="projects/myoelectric-gestures/evaluate.py">evaluate.py</a> · <a href="projects/myoelectric-gestures/tests/test_emg.py">test_emg.py</a> · <a href="projects/myoelectric-gestures/results.json">results.json</a></p></article>
-<h2>Data science, ML and simulation demos</h2><div class="grid"><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 145H130"/><path d="M75 145V125M75 125L130 55L215 80" stroke-width="10"/><circle cx="75" cy="125" r="9" fill="var(--bg)"/><circle cx="130" cy="55" r="9" fill="var(--bg)"/><path d="M215 80l22 14M215 80l25-3"/><ellipse cx="262" cy="92" rx="34" ry="24" stroke="var(--a)" stroke-dasharray="6 7"/></svg></div><p class="tag">Robotics · Python · simulation</p><h3>Two-link surgical arm control</h3><p>Inverse kinematics plus computed-torque control tracks a circle despite an unmodeled load. Simulated tip error: 1.66 mm RMS.</p><img src="assets/arm.png" alt="Target and simulated tip paths"><a href="projects/surgical-arm-control/sim.py">Code</a></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 55C70 45 130 50 195 68M10 120C75 125 140 108 195 100M195 68q25-18 45-6l30 4M240 62q30 8 38 22M195 100q30 14 62 4"/><path d="M75 48v75M95 48v72" stroke-width="10"/><path d="M95 40q30-45 60-20" stroke="var(--a)"/><path d="M155 25h20l6-16 9 32 9-26 8 18 7-8h30l8-14 9 26 8-12h45" stroke="var(--a)"/></svg></div><p class="tag">Prosthetics · signal processing · ML</p><h3>EMG gesture decoder</h3><p>Bandpass filter, time-domain features and LDA classify four gestures. 96.5% on a held-out session of synthetic (not human) data.</p><img src="assets/emg.png" alt="Confusion matrix"><a href="projects/emg-gesture-classifier/classify.py">Code</a></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="80" r="50"/><circle cx="80" cy="80" r="18" stroke="var(--a)"/><circle cx="62" cy="62" r="5"/><circle cx="102" cy="95" r="6"/><circle cx="70" cy="104" r="4"/><path d="M150 80h40m-12-12 12 12-12 12"/><path d="M215 130V30M215 130h90" /><path d="M215 130q10-80 90-100" stroke="var(--a)"/></svg></div><p class="tag">Machine learning · scikit-learn</p><h3>Tumor classifier with clinical error tradeoffs</h3><p>Logistic regression on the public Wisconsin Diagnostic breast cancer dataset. The decision threshold is set on training folds for 98% sensitivity, then tested once: AUC 0.996, sensitivity 100%, specificity 87.8% (n=143). Educational, not clinical.</p><img src="assets/tumor.png" alt="Test ROC curve"><a href="projects/tumor-classifier/classify.py">Code</a></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="60" r="26" stroke="var(--a)"/><circle cx="105" cy="85" r="24" stroke="var(--a)"/><circle cx="55" cy="110" r="20" stroke="var(--a)"/><circle cx="150" cy="50" r="18"/><path d="M195 80h40m-12-12 12 12-12 12"/><circle cx="262" cy="55" r="18" stroke="var(--a)"/><circle cx="285" cy="100" r="18" stroke="var(--a)"/><circle cx="245" cy="108" r="15" stroke="var(--a)"/><path d="M262 55v0M285 100v0"/></svg></div><p class="tag">Computer vision · lab automation</p><h3>Automated cell counter</h3><p>Gaussian smoothing, Otsu thresholding and watershed separation of touching cells. 3.2% mean count error across 50 synthetic fluorescence images.</p><img src="assets/cells.png" alt="Segmented synthetic cells"><a href="projects/cell-counter/count.py">Code</a></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 140V20M15 140h295"/><path d="M15 110Q90 100 130 60T300 25" stroke="var(--a)"/><path d="M15 125Q120 118 180 105T300 95" stroke-dasharray="5 7"/><circle cx="130" cy="60" r="6" fill="var(--a)" stroke="none"/><circle cx="300" cy="25" r="6" fill="var(--a)" stroke="none"/></svg></div><p class="tag">Bayesian optimization · autonomous labs</p><h3>Experiment-selection optimizer</h3><p>Gaussian process with expected improvement picks the next assay conditions. On a simulated two-factor assay, reaches 0.999 of the optimal yield in 25 runs versus 0.849 for random search (mean of 20 seeds).</p><img src="assets/optimizer.png" alt="Optimization curves"><a href="projects/experiment-optimizer/optimize.py">Code</a></article></div>
-<h2>Projects and research</h2><div class="grid"><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="75" r="52"/><path d="M75 126v26M118 119l4 33M141 70l14 20-14 5"/><circle cx="55" cy="40" r="6" fill="var(--a)" stroke="none"/><circle cx="85" cy="25" r="6" fill="var(--a)" stroke="none"/><circle cx="118" cy="35" r="6" fill="var(--a)" stroke="none"/><circle cx="135" cy="58" r="6" fill="var(--a)" stroke="none"/><path d="M160 45q10-20 20 0t20 0 20 0" stroke="var(--a)"/><path d="M235 110h55m-14-14 14 14-14 14"/><path d="M160 55l55 45" stroke-dasharray="4 8"/></svg></div><p class="tag">In progress</p><h3>Motor imagery brain-computer interface</h3><p>EEG pipeline (bandpass, ICA, CSP) with SVM, LDA and EEGNet classifiers, for OpenBCI and Muse hardware.</p></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 80q75-18 150 0t150 0M10 94q75-18 150 0t150 0"/><path d="M135 45v75M185 45v75" stroke-width="9"/><circle cx="160" cy="35" r="17" fill="var(--a)" stroke="none"/><path d="M160 108v35m-9-10 9 10 9-10" stroke="var(--a)"/><ellipse cx="250" cy="135" rx="50" ry="20"/><circle cx="250" cy="135" r="5" fill="var(--a)"/></svg></div><p class="tag">Research · Jan–Aug 2026</p><h3>BMP-SMAD surrogate modeling</h3><p>Gaussian process surrogate of BMP receptor oligomerization in zebrafish embryos, built on ODE and stochastic simulations. Distinction, SURF Poster Symposium.</p></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M160 10v45M135 55h50M135 55q-40 35 0 75M185 55q40 35 0 75"/><rect x="140" y="95" width="40" height="36" stroke="var(--a)"/><path d="M250 100a40 40 0 1 0-8-55m0-20v22h22" stroke="var(--a)"/></svg></div><p class="tag">Reinforcement learning</p><h3>Robotic claw</h3><p>A robotic claw trained with reinforcement learning.</p></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 25q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="var(--a)"/><rect x="75" y="70" width="160" height="52" rx="26"/><path d="M135 70V52h30v18M75 96l-30-20v40zM45 76v40"/><circle cx="195" cy="96" r="10"/><path d="M250 80q20 16 0 32M268 68q34 28 0 56" stroke="var(--a)"/></svg></div><p class="tag">Aug 2024 – May 2025 · ROS2, Gazebo</p><h3>Autonomous submarine</h3><p>Student researcher on a Vertically Integrated Projects (VIP) underwater robotics team.</p></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="55" cy="105" r="24"/><circle cx="55" cy="55" r="24"/><path d="M80 80h50"/><path d="M130 80Q215-5 295 125" stroke="var(--a)" stroke-dasharray="6 8"/><circle cx="208" cy="49" r="13" fill="var(--a)" stroke="none"/><path d="M20 145h290"/></svg></div><p class="tag">Mechatronics Club · 2024–present</p><h3>Tennis ball launcher</h3><p>Launcher project in a club I co-founded.</p></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 90h45l10-12 10 12h15l10 20 14-85 14 105 10-40h20q14-30 28 0h25l10-12 10 12h15l10 20 12-85 14 105 8-40h20" stroke="var(--a)"/></svg></div><p class="tag">Circuits</p><h3>Analog ECG front end</h3><p>Instrumentation amplifier, gain stage, 60 Hz notch and bandpass filter using OP07 and MCP6022 op-amps.</p></article><article><div class="art"><svg viewBox="0 0 320 160" role="img" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="115" y="8" width="90" height="145" rx="16"/><path d="M128 125V95M148 125V65M168 125V80M188 125V45" stroke="var(--a)" stroke-width="10"/><circle cx="55" cy="45" r="12"/><path d="M55 60l-5 40 25 18 2 30M50 100l-30 28M54 70l28 14M54 70l-28 16"/></svg></div><p class="tag">Swift · SwiftUI</p><h3>Fitness and nutrition app</h3><p>Workout logging, barcode food scanning, micronutrient and weight tracking, GPS runs.</p></article></div>
+:root{--bg:#f6f3ee;--ink:#1c1b19;--mut:#66625a;--line:#d9d3c8;--acc:#9a3b1f;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#141412;--ink:#ece8e0;--mut:#a09b90;--line:#2f2d29;--acc:#e8926c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--acc)}
+header{margin-bottom:56px}
+h1{font:500 clamp(2.4rem,9vw,3.8rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 18px}
+.lede{font-size:1.18rem;max-width:34em;margin:0 0 18px}
+.about{max-width:36em;margin:20px 0 0;font-size:1.05rem}
+.meta{color:var(--mut);margin:0 0 18px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:.95rem}
+h2{font:500 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:64px 0 8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.project{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.project:last-of-type{border-bottom:0}
+.kind{margin:0 0 8px;color:var(--acc);font-size:.82rem;letter-spacing:.04em}
+h3{font:500 clamp(1.5rem,5vw,1.9rem)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 14px}
+.project p{margin:0 0 16px;max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:22px 28px;margin:22px 0 18px;padding:0}
+.stats dt{font:400 2.5rem/1 var(--serif);letter-spacing:-.02em}
+.stats dd{margin:6px 0 0;color:var(--mut);font-size:.88rem;line-height:1.4}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:.92rem;list-style:none;display:inline-flex;gap:8px;align-items:center;color:var(--mut);padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"\2212"}
+summary:hover{color:var(--ink)}
+.more{padding-top:10px}
+.more ul{padding-left:1.1em;margin:0 0 16px;color:var(--ink)}
+.more li{margin-bottom:8px;max-width:38em}
+.more img{display:block;width:100%;height:auto;margin:14px 0;border:1px solid var(--line);background:#fff;border-radius:2px}
+.row{display:grid;gap:14px}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+.codes{font-size:.92rem;margin:12px 0 0}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:16px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list b{font-weight:600}
+.list .tag{display:block;color:var(--mut);font-size:.82rem;margin-top:2px}
+.list p{margin:4px 0 0;max-width:38em}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{padding:8px 0;display:grid;grid-template-columns:8.5em 1fr;gap:0 12px}
+.facts span{color:var(--mut)}
+footer{margin-top:64px;color:var(--mut);font-size:.88rem}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>Eeshwar Chalasani</h1>
+<p class="lede">Biomedical engineering student at Purdue University Indianapolis, graduating May 2028.</p>
+<ul class="links">
+<li><a href="https://github.com/HariOm2413">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/eeshwar-chalasani/">LinkedIn</a></li>
+<!-- To add email, put this line above: <li><a href="mailto:you@example.com">Email</a></li> -->
+</ul>
+</header>
+
+<main>
+<h2>About</h2>
+<p class="about">I'm interested in biotech, especially where software and robotics meet medicine. I'm looking for a Summer 2027 internship in medical devices, robotics or applied AI.</p>
+
+<h2>Selected projects</h2>
+
+<article class="project">
+<p class="kind">Prosthetics · real data</p>
+<h3>Can a prosthetic hand work for someone it has never met?</h3>
+<p>A prosthetic hand reads the electrical signals in the forearm muscles to work out what the wearer wants to do. Everyone's signals differ, so a model trained on other people does worse on a new person. Using real recordings from 36 people, I measured how much worse, and tested what fixes it.</p>
+<dl class="stats">
+<div><dt>95%</dt><dd>correct on people the model was trained on</dd></div>
+<div><dt>80%</dt><dd>correct on a new person, with no calibration</dd></div>
+<div><dt>94%</dt><dd>for a new person after about one second of their own data per gesture</dd></div>
+</dl>
+<details><summary>Method, figures and limits</summary>
+<div class="more">
+<ul>
+<li>Data: raw armband recordings of 8 forearm muscle channels from 36 people performing 6 hand gestures (11,190 short windows of 200 ms). Chance is 17%.</li>
+<li>Rescaling each person's signals to their own typical level, with no labels, lifted a new wearer from 80% to 86%.</li>
+<li>A small amount of the wearer's own labelled data beat adding other people's data. It also rescued the worst case, from 28% to 81%.</li>
+<li>Longer analysis windows were more accurate but add delay: 81% at 50 ms, 88% at 400 ms.</li>
+<li>Limits: offline, static gestures only. The two recordings per person appear to be about a minute apart, so day-to-day electrode shift is not tested. The data may not come from people with limb loss.</li>
+</ul>
+<img src="assets/myo_signal.png" alt="Eight-channel muscle signal for one subject with gesture labels" loading="lazy">
+<div class="row"><img src="assets/myo_subjects.png" alt="Accuracy per subject for each setting" loading="lazy"><img src="assets/myo_curves.png" alt="Accuracy versus calibration data and window length" loading="lazy"></div>
+<p class="codes"><a href="https://github.com/HariOm2413/HariOm2413.github.io/tree/main/projects/myoelectric-gestures">Code and write-up</a></p>
+</div></details>
+</article>
+
+<article class="project">
+<p class="kind">Lab automation · software · simulation</p>
+<h3>A simulated robotic lab that chooses its own experiments</h3>
+<p>Automated labs use robots to run experiments, while software decides what to try next. I built a small simulated version: it picks experiments, checks the robot instructions for mistakes, schedules the machines, runs the experiments and learns from the results.</p>
+<dl class="stats">
+<div><dt>24</dt><dd>experiments (median) to find near-best conditions. Random picking never did within 40</dd></div>
+<div><dt>92 min</dt><dd>for one round when robots work in parallel, against 155 min one at a time</dd></div>
+</dl>
+<details><summary>Method, figures and limits</summary>
+<div class="more">
+<ul>
+<li>About 600 lines of Python in separate parts: a protocol checker, a scheduler for the liquid handler, incubators and plate reader, a Bayesian optimizer, a results database and a command-line tool.</li>
+<li>16 automated tests run on every change through GitHub Actions.</li>
+<li>Limits: all instruments and the chemistry are simulated, and the search space is a small grid, so it is easier than a real lab. The optimizer ignores that temperature is set per plate, which is the obvious next improvement.</li>
+</ul>
+<div class="row"><img src="assets/selflab_schedule.png" alt="Gantt chart of robot schedule" loading="lazy"><img src="assets/selflab_convergence.png" alt="Optimizer versus random search" loading="lazy"></div>
+<p class="codes"><a href="https://github.com/HariOm2413/HariOm2413.github.io/tree/main/projects/selflab">Code and write-up</a></p>
+</div></details>
+</article>
+
+<article class="project">
+<p class="kind">Computational biology · real data</p>
+<h3>Telling immune cells apart from their gene activity</h3>
+<p>Blood contains many kinds of immune cells, and measuring which genes are switched on in each cell lets software tell them apart. I built an analysis pipeline on real data from 700 blood cells that groups similar cells and predicts each cell's type.</p>
+<dl class="stats">
+<div><dt>92%</dt><dd>of cells assigned to the right one of 6 broad types (always guessing the most common gives 34%)</dd></div>
+<div><dt>700</dt><dd>real blood cells, 765 genes</dd></div>
+</dl>
+<details><summary>Method, figures and limits</summary>
+<div class="more">
+<ul>
+<li>Steps: normalize, reduce dimensions, build a neighbor graph, cluster, then compare three classifiers with cross-validation.</li>
+<li>The genes the analysis picked for each type match known biology, such as NKG7 and GNLY for natural killer cells and CD79A for B cells.</li>
+<li>Most mistakes are between two myeloid labels that overlap in the data, so that boundary is weak in the reference labels themselves.</li>
+<li>Limits: small dataset, a mild leak from how the gene list was chosen, and no test on an independent dataset.</li>
+</ul>
+<img src="assets/pbmc_umap.png" alt="Map of immune cells colored by type and by cluster" loading="lazy">
+<div class="row"><img src="assets/pbmc_confusion.png" alt="Confusion matrix of cell type prediction" loading="lazy"><img src="assets/pbmc_markers.png" alt="Marker gene expression by cell type" loading="lazy"></div>
+<p class="codes"><a href="https://github.com/HariOm2413/HariOm2413.github.io/tree/main/projects/pbmc-annotation">Code and write-up</a></p>
+</div></details>
+</article>
+
+<h2>More projects</h2>
+<ul class="list">
+<li><b>BMP-SMAD surrogate model</b> <span class="tag">research, Jan to Aug 2026</span>
+<p>A fast statistical stand-in for a slow simulation of how BMP receptor proteins cluster in zebrafish embryos. Distinction at the SURF Poster Symposium.</p></li>
+<li><b>Autonomous submarine</b> <span class="tag">team project, 2024 to 2025</span>
+<p>Student researcher on a Vertically Integrated Projects underwater-robot team, working in ROS2 and the Gazebo simulator.</p></li>
+<li><b>Brain-computer interface</b> <span class="tag">in progress</span>
+<p>Reading imagined hand movements from EEG brain signals, using OpenBCI and Muse headsets. The goal is above 75% accuracy. No results yet.</p></li>
+<li><b>Fitness and nutrition app</b> <span class="tag">iPhone app</span>
+<p>Workout logging, barcode food scanning, weight tracking and GPS run tracking, written in Swift.</p></li>
+</ul>
+
 <h2>Skills and background</h2>
-<p>Python, EMG signal processing, Scanpy, single-cell RNA-seq, pytest, continuous integration, SQL, scikit-learn, computer vision, Bayesian optimization, MATLAB, Swift, ROS2, Gazebo, signal processing, machine learning. 3rd place, Botball National Robotics Competition. Nationally Registered EMT.</p>
-</main></body></html>
+<ul class="facts">
+<li><span>Programming</span>Python, MATLAB, Swift, SQLite</li>
+<li><span>Data and ML</span>scikit-learn, Scanpy, Bayesian optimization, signal processing</li>
+<li><span>Robotics</span>ROS2, Gazebo, analog circuit design</li>
+<li><span>Practice</span>automated tests (pytest), continuous integration</li>
+<li><span>Also</span>3rd place, Botball National Robotics Competition. Nationally Registered EMT.</li>
+</ul>
+
+<footer>
+<p>Code for every project is in <a href="https://github.com/HariOm2413/HariOm2413.github.io">this site's repository</a>. Simulated and synthetic work is labelled as such.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>
