@@ -1,0 +1,98 @@
+{
+ "A_within_subject": {
+  "mean": 95.0,
+  "sd": 5.3,
+  "median": 96.3,
+  "worst": 82.1
+ },
+ "B_new_wearer_raw": {
+  "mean": 79.6,
+  "sd": 17.4,
+  "median": 82.6,
+  "worst": 27.9
+ },
+ "B2_new_wearer_standardized": {
+  "mean": 86.3,
+  "sd": 14.1,
+  "median": 90.5,
+  "worst": 38.8
+ },
+ "C_pooled_plus_wearer": {
+  "0": {
+   "mean": 86.3,
+   "sd": 14.1,
+   "median": 90.5,
+   "worst": 38.8
+  },
+  "1": {
+   "mean": 86.6,
+   "sd": 13.8,
+   "median": 90.6,
+   "worst": 39.6
+  },
+  "3": {
+   "mean": 87.0,
+   "sd": 13.6,
+   "median": 91.0,
+   "worst": 41.0
+  },
+  "10": {
+   "mean": 88.8,
+   "sd": 12.0,
+   "median": 92.1,
+   "worst": 45.8
+  }
+ },
+ "C_wearer_only": {
+  "3": {
+   "mean": 90.0,
+   "sd": 6.6,
+   "median": 90.6,
+   "worst": 72.8
+  },
+  "10": {
+   "mean": 93.9,
+   "sd": 5.5,
+   "median": 94.8,
+   "worst": 81.4
+  }
+ },
+ "D_window_ms": {
+  "50": {
+   "mean": 81.2,
+   "sd": 13.4,
+   "median": 82.6,
+   "worst": 42.4
+  },
+  "100": {
+   "mean": 84.6,
+   "sd": 14.2,
+   "median": 87.6,
+   "worst": 39.6
+  },
+  "150": {
+   "mean": 85.7,
+   "sd": 14.4,
+   "median": 89.1,
+   "worst": 38.7
+  },
+  "200": {
+   "mean": 86.3,
+   "sd": 14.1,
+   "median": 90.5,
+   "worst": 38.8
+  },
+  "300": {
+   "mean": 87.0,
+   "sd": 14.4,
+   "median": 92.0,
+   "worst": 38.4
+  },
+  "400": {
+   "mean": 87.5,
+   "sd": 14.5,
+   "median": 93.4,
+   "worst": 38.3
+  }
+ }
+}

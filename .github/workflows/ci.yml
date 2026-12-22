@@ -1,0 +1,22 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r projects/selflab/requirements.txt
+      - run: python -m pytest -q
+        working-directory: projects/selflab
+      - run: pip install -r projects/pbmc-annotation/requirements.txt
+      - run: python -m pytest -q
+        working-directory: projects/pbmc-annotation
+      - run: pip install -r projects/myoelectric-gestures/requirements.txt
+      - run: python -m pytest -q
+        working-directory: projects/myoelectric-gestures
