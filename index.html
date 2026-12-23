@@ -29,6 +29,7 @@ h2{font:500 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;co
 .kind{margin:0 0 8px;color:var(--acc);font-size:.82rem;letter-spacing:.04em}
 h3{font:500 clamp(1.5rem,5vw,1.9rem)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 14px}
 .project p{margin:0 0 16px;max-width:36em}
+.project p.source{font-size:.85rem;color:var(--mut);margin:-4px 0 18px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:22px 28px;margin:22px 0 18px;padding:0}
 .stats dt{font:400 2.5rem/1 var(--serif);letter-spacing:-.02em}
 .stats dd{margin:6px 0 0;color:var(--mut);font-size:.88rem;line-height:1.4}
@@ -82,6 +83,7 @@ footer{margin-top:64px;color:var(--mut);font-size:.88rem}
 <p class="kind">Prosthetics · real data</p>
 <h3>Can a prosthetic hand work for someone it has never met?</h3>
 <p>A prosthetic hand reads the electrical signals in the forearm muscles to work out what the wearer wants to do. Everyone's signals differ, so a model trained on other people does worse on a new person. Using real recordings from 36 people, I measured how much worse, and tested what fixes it.</p>
+<p class="source">Data: raw armband recordings of 36 people from the public EMG Pattern Database (<a href="https://github.com/UNNLobachevsky/EMG_data_for_gestures">Lobov et al., Sensors 2018</a>).</p>
 <dl class="stats">
 <div><dt>95%</dt><dd>correct on people the model was trained on</dd></div>
 <div><dt>80%</dt><dd>correct on a new person, with no calibration</dd></div>
@@ -106,6 +108,7 @@ footer{margin-top:64px;color:var(--mut);font-size:.88rem}
 <p class="kind">Lab automation · software · simulation</p>
 <h3>A simulated robotic lab that chooses its own experiments</h3>
 <p>Automated labs use robots to run experiments, while software decides what to try next. I built a small simulated version: it picks experiments, checks the robot instructions for mistakes, schedules the machines, runs the experiments and learns from the results.</p>
+<p class="source">Data: none. The chemistry and the instruments are simulated by my code.</p>
 <dl class="stats">
 <div><dt>24</dt><dd>experiments (median) to find near-best conditions. Random picking never did within 40</dd></div>
 <div><dt>92 min</dt><dd>for one round when robots work in parallel, against 155 min one at a time</dd></div>
@@ -126,6 +129,7 @@ footer{margin-top:64px;color:var(--mut);font-size:.88rem}
 <p class="kind">Computational biology · real data</p>
 <h3>Telling immune cells apart from their gene activity</h3>
 <p>Blood contains many kinds of immune cells, and measuring which genes are switched on in each cell lets software tell them apart. I built an analysis pipeline on real data from 700 blood cells that groups similar cells and predicts each cell's type.</p>
+<p class="source">Data: a 700-cell subset of the public 10x Genomics 68k blood-cell dataset, included with <a href="https://scanpy.scverse.org/en/stable/api/generated/scanpy.datasets.pbmc68k_reduced.html">Scanpy</a>. Cell labels as described in Zheng et al., Nature Communications 2017.</p>
 <dl class="stats">
 <div><dt>92%</dt><dd>of cells assigned to the right one of 6 broad types (always guessing the most common gives 34%)</dd></div>
 <div><dt>700</dt><dd>real blood cells, 765 genes</dd></div>
